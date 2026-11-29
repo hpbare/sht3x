@@ -1,7 +1,7 @@
 /**
  * @file    sht3x.h
  * @brief   Bare-metal driver for Sensirion SHT3x-DIS humidity & temperature sensor.
- * @version 2.0
+ * @version 1.0.0
  *
  * @details Datasheet: SHT3x-DIS, August 2016 – Version 3.
  *
