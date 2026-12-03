@@ -33,6 +33,13 @@ add_subdirectory(sht3x)
 target_link_libraries(your_app PRIVATE sht3x)
 ```
 
+## ESP-IDF Component
+
+```bash
+idf.py add-dependency "hpbare/sht3x=*"
+```
+Include `"sht3x_esp.h"` to use ESP-IDF port layer (`port/ESP/`).
+
 ## Quick Start
 
 ```c
