@@ -1,40 +1,44 @@
-/* ESP-IDF (driver/i2c_master.h) HAL callbacks for SHT3x v1 driver. */
 #include "sht3x_esp.h"
 
 #include "esp_err.h"
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
 
-static i2c_master_dev_handle_t s_i2c_dev = NULL;
+static SHT3x_ESP_Context s_ctx;
 
-int SHT3x_ESP_I2CWrite(uint8_t addr, const uint8_t *data, size_t len) {
+static int _sht3x_esp_i2c_write(uint8_t addr, const uint8_t *data, size_t len) {
     (void)addr;
-    if (s_i2c_dev == NULL) {
+    if (!s_ctx.i2c_dev_handle) {
         return -1;
     }
-    return (i2c_master_transmit(s_i2c_dev, data, len, SHT3X_ESP_TIMEOUT_MS) == ESP_OK) ? 0 : -1;
+    int timeout_ms = (s_ctx.xfer_timeout_ms == 0) ? SHT3X_ESP_DEFAULT_TIMEOUT_MS : s_ctx.xfer_timeout_ms;
+    return (i2c_master_transmit(s_ctx.i2c_dev_handle, data, len, timeout_ms) == ESP_OK) ? 0 : -1;
 }
 
-int SHT3x_ESP_I2CRead(uint8_t addr, uint8_t *data, size_t len) {
+static int _sht3x_esp_i2c_read(uint8_t addr, uint8_t *data, size_t len) {
     (void)addr;
-    if (s_i2c_dev == NULL) {
+    if (!s_ctx.i2c_dev_handle) {
         return -1;
     }
-    return (i2c_master_receive(s_i2c_dev, data, len, SHT3X_ESP_TIMEOUT_MS) == ESP_OK) ? 0 : -1;
+    int timeout_ms = (s_ctx.xfer_timeout_ms == 0) ? SHT3X_ESP_DEFAULT_TIMEOUT_MS : s_ctx.xfer_timeout_ms;
+    return (i2c_master_receive(s_ctx.i2c_dev_handle, data, len, timeout_ms) == ESP_OK) ? 0 : -1;
 }
 
-void SHT3x_ESP_DelayMs(uint32_t ms) {
+static void _sht3x_esp_delay_ms(uint32_t ms) {
     if (ms > 0u) {
         vTaskDelay(pdMS_TO_TICKS(ms) + 1u);
     }
 }
 
-void SHT3x_ESP_Bind(SHT3x_Dev *dev, i2c_master_dev_handle_t i2c_dev) {
-    if (dev == NULL) {
-        return;
+SHT3x_Status SHT3x_ESP_Init(SHT3x_Dev *dev, const SHT3x_ESP_Context *ctx) {
+    if (!dev || !ctx || !ctx->i2c_dev_handle) {
+        return SHT3X_ERR_PARAM;
     }
-    s_i2c_dev      = i2c_dev;
-    dev->i2c_write = SHT3x_ESP_I2CWrite;
-    dev->i2c_read  = SHT3x_ESP_I2CRead;
-    dev->delay_ms  = SHT3x_ESP_DelayMs;
+
+    s_ctx          = *ctx;
+    dev->i2c_write = _sht3x_esp_i2c_write;
+    dev->i2c_read  = _sht3x_esp_i2c_read;
+    dev->delay_ms  = _sht3x_esp_delay_ms;
+
+    return SHT3x_Init(dev);
 }
