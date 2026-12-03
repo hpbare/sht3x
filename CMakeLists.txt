@@ -1,7 +1,8 @@
 if(ESP_PLATFORM)
     idf_component_register(
-        SRCS            "sht3x.c"
-        INCLUDE_DIRS    "."
+        SRCS            "sht3x.c" "port/esp/sht3x_esp.c"
+        INCLUDE_DIRS    "." "port/esp"
+        REQUIRES        esp_driver_i2c
     )
 else()
     add_library(sht3x STATIC sht3x.c)
