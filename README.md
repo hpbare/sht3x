@@ -4,12 +4,12 @@ Bare-metal C driver for Sensirion SHT3x-DIS temperature and humidity sensors ove
 
 ## Features
 - Single-shot and periodic measurement modes.
-- Configurable repeatability: low, medium,modes.
-- Optional clock stretching sumodes.
-- CRC validmodes.
-- Status register read/modes.
-- Heater comodes.
-- Easy HAL integration via function poimodes.
+- Configurable repeatability: low, medium, high.
+- Optional clock stretching support.
+- CRC validation.
+- Status register read/clear.
+- Heater control.
+- Easy HAL integration via function pointers.
 
 ## Quick start
 
