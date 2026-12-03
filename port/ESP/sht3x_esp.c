@@ -22,7 +22,7 @@ static int _sht3x_esp_i2c_read(SHT3x_Handle s, uint8_t *data, size_t len) {
 
 static void _sht3x_esp_delay_ms(uint32_t ms) {
     if (ms > 0u) {
-        vTaskDelay(pdMS_TO_TICKS(ms));
+        vTaskDelay(pdMS_TO_TICKS(ms) + 1u);
     }
 }
 

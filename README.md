@@ -18,6 +18,11 @@ sht3x/
 │   ├── sht3x_defs.h
 │   ├── sht3x_priv.h
 │   └── sht3x_types.h
+├── port/
+│   └── ESP/
+│       ├── include/
+│       │   └── sht3x_esp.h
+│       └── sht3x_esp.c
 └── sht3x.c
 ```
 

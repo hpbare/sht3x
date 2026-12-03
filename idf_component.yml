@@ -1,0 +1,15 @@
+version: "2.0.0"
+description: Bare-metal C driver for Sensirion SHT3x-DIS temperature and humidity sensors.
+license: "MIT"
+url: "https://github.com/hpbare/sht3x"
+repository: "https://github.com/hpbare/sht3x.git"
+issues: "https://github.com/hpbare/sht3x/issues"
+dependencies:
+  idf: ">=5.3.0"
+files:
+  exclude:
+    - "tests/**/*"
+    - "docs/Datasheet_SHT3x_DIS.pdf"
+    - ".vscode/**/*"
+    - ".github/**/*"
+    - ".gitignore"
