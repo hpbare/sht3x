@@ -2,7 +2,7 @@
 
 Follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [SemVer](https://semver.org/spec/v2.0.0.html).
 
-## [2.0.0]
+## [2.0.0] - 2026-12-03
 
 ### Added
 - Heap-allocated opaque handle (`SHT3x_Handle`): `SHT3x_Init()` allocates and returns the handle; `SHT3x_Destroy()` frees it.
@@ -29,7 +29,7 @@ Follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [SemVer](ht
   | `SHT3x_ClearStatus()` | `SHT3x_ClearStatusRegister()` |
   | `SHT3x_Deinit()` | `SHT3x_Destroy()` |
 
-## [1.0.0]
+## [1.0.0] - 2026-12-03
 
 ### Added
 - Initial bare-metal SHT3x-DIS driver (single-shot, periodic, clock stretching, CRC-8, heater, status register).
