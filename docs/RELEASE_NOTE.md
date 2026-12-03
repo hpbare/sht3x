@@ -9,9 +9,14 @@ SHT3x Driver v2.0.0 introduces an opaque handle architecture (`SHT3x_Handle`), `
 - **ART & explicit control APIs**: Added ART 4 Hz support (`enable_art`), `SHT3x_StartPeriodicMeasurement()`, `SHT3x_StopPeriodicMeasurement()`, and `SHT3x_SoftReset()`.
 - **Decoded status register**: `SHT3x_ReadStatusRegister(s)` now returns `SHT3x_StatusRegister`.
 - **Header layout**: Moved all headers into `include/`.
+- **ESP-IDF port**: Added `port/ESP/` (`SHT3x_ESP_Context`, `SHT3x_ESP_Init()`, and `SHT3x_ESP_*` aliases) for ESP-IDF `driver/i2c_master.h`.
 
 ### Installation
-Add the library to your CMake project:
+ESP-IDF Component Registry:
+```bash
+idf.py add-dependency "hpbare/sht3x^2.0.0"
+```
+CMake:
 ```cmake
 add_subdirectory(sht3x)
 target_link_libraries(your_app PRIVATE sht3x)
