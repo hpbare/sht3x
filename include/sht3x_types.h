@@ -19,7 +19,8 @@ typedef enum {
 /** @brief 7-bit I2C device addresses. */
 typedef enum {
     SHT3X_I2C_ADDR_VSS = 0x44u, /**< ADDR pin connected to VSS (default). */
-    SHT3X_I2C_ADDR_VDD = 0x45u  /**< ADDR pin connected to VDD. */
+    SHT3X_I2C_ADDR_VDD = 0x45u, /**< ADDR pin connected to VDD. */
+    SHT3X_I2C_ADDR_NONE= 0x00u  /**< Invalid I2C address. */
 } SHT3x_I2cAddress;
 
 /** @brief Sensor operating mode. */

@@ -41,6 +41,9 @@ void SHT3x_SetMode(SHT3x_Handle s, SHT3x_MeasurementMode m);
 /** @brief Set 7-bit I2C device address. */
 void SHT3x_SetI2cAddress(SHT3x_Handle s, SHT3x_I2cAddress a);
 
+/** @brief Get I2C address from handle. */
+SHT3x_I2cAddress SHT3x_GetI2cAddress(SHT3x_Handle s);
+
 /** @brief Set measurement repeatability level. */
 void SHT3x_SetRepeatability(SHT3x_Handle s, SHT3x_Repeatability r);
 

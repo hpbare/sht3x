@@ -21,7 +21,7 @@ static int _sht3x_esp_i2c_read(SHT3x_Handle s, uint8_t *data, size_t len) {
 }
 
 static void _sht3x_esp_delay_ms(uint32_t ms) {
-    if (ms > 0u) {
+    if (ms > 0) {
         vTaskDelay(pdMS_TO_TICKS(ms) + 1u);
     }
 }
@@ -29,6 +29,10 @@ static void _sht3x_esp_delay_ms(uint32_t ms) {
 SHT3x_Handle SHT3x_ESP_Init(const SHT3x_Config *config, SHT3x_ESP_Context *ctx) {
     if (!config || !ctx || !ctx->i2c_dev_handle) {
         return NULL;
+    }
+
+    if (ctx->address == 0) {
+        ctx->address = config->address;
     }
 
     SHT3x_Config core_cfg = *config;

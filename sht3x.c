@@ -207,6 +207,13 @@ void SHT3x_SetMps(SHT3x_Handle s, SHT3x_MPS mps) {
     s->mps = mps;
 }
 
+SHT3x_I2cAddress SHT3x_GetI2cAddress(SHT3x_Handle s) {
+    if (!s) {
+        return SHT3X_I2C_ADDR_NONE;
+    }
+    return s->address;
+}
+
 void SHT3x_EnableArt(SHT3x_Handle s, bool on_off) {
     if (!s) {
         return;
