@@ -10,6 +10,7 @@ files:
   exclude:
     - "tests/**/*"
     - "port/STM/**/*"
+    - "examples/simple_stm32.c"
     - "docs/Datasheet_SHT3x_DIS.pdf"
     - ".vscode/**/*"
     - ".github/**/*"

@@ -93,3 +93,7 @@ jobs:
           arm-none-eabi-gcc -mcpu=cortex-m4 -mthumb -std=c11 -Wall -Wextra -Werror \
             -Iinclude -Iport/STM/include -I/tmp/stm_mock \
             -c port/STM/sht3x_stm.c -o /tmp/stm_build/sht3x_stm.o
+
+          arm-none-eabi-gcc -mcpu=cortex-m4 -mthumb -std=c11 -Wall -Wextra -Werror \
+            -Iinclude -Iport/STM/include -I/tmp/stm_mock \
+            -c examples/simple_stm32.c -o /tmp/stm_build/simple_stm32.o

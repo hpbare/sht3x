@@ -12,17 +12,16 @@ sht3x/
 │   ├── API.md
 │   └── RELEASE_NOTE.md
 ├── examples/
-│   └── simple_espidf.c
+│   ├── simple_espidf.c
+│   └── simple_stm32.c
 ├── include/
 │   ├── sht3x.h
 │   ├── sht3x_defs.h
 │   ├── sht3x_priv.h
 │   └── sht3x_types.h
 ├── port/
-│   └── ESP/
-│       ├── include/
-│       │   └── sht3x_esp.h
-│       └── sht3x_esp.c
+│   ├── ESP/
+│   └── STM/
 └── sht3x.c
 ```
 
@@ -33,12 +32,23 @@ add_subdirectory(sht3x)
 target_link_libraries(your_app PRIVATE sht3x)
 ```
 
+## STM32 (STM32CubeMX + CMake)
+
+Place `sht3x` in project (e.g., `Components/sht3x`) and add it after `add_subdirectory(cmake/stm32cubemx)` in root `CMakeLists.txt`:
+
+```cmake
+add_subdirectory(Components/sht3x)
+target_link_libraries(${CMAKE_PROJECT_NAME} sht3x)
+```
+
+Include `"sht3x_stm.h"` to use `SHT3x_STM_Init()` and the `SHT3x_STM_*` APIs (see [examples/simple_stm32.c](examples/simple_stm32.c)).
+
 ## ESP-IDF Component
 
 ```bash
 idf.py add-dependency "hpbare/sht3x=*"
 ```
-Include `"sht3x_esp.h"` to use ESP-IDF port layer (`port/ESP/`).
+Include `"sht3x_esp.h"` to use ESP-IDF port layer (`port/ESP/`, see [examples/simple_espidf.c](examples/simple_espidf.c)).
 
 ## Quick Start
 
