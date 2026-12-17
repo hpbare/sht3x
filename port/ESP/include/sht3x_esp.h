@@ -22,6 +22,7 @@ SHT3x_Handle SHT3x_ESP_Init(const SHT3x_Config *config, SHT3x_ESP_Context *ctx);
 #define SHT3x_ESP_Destroy                  SHT3x_Destroy
 #define SHT3x_ESP_SetMode                  SHT3x_SetMode
 #define SHT3x_ESP_SetI2cAddress            SHT3x_SetI2cAddress
+#define SHT3x_ESP_GetI2cAddress            SHT3x_GetI2cAddress
 #define SHT3x_ESP_SetRepeatability         SHT3x_SetRepeatability
 #define SHT3x_ESP_SetMps                   SHT3x_SetMps
 #define SHT3x_ESP_EnableArt                SHT3x_EnableArt

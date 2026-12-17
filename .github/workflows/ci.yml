@@ -1,0 +1,95 @@
+name: CI Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build-core:
+    name: Build Core
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Configure and build core library
+        run: |
+          mkdir -p /tmp/core_test
+          cat <<EOF > /tmp/core_test/CMakeLists.txt
+          cmake_minimum_required(VERSION 3.16)
+          project(sht3x_core_test C)
+          add_subdirectory("$GITHUB_WORKSPACE" sht3x)
+          EOF
+          cmake -S /tmp/core_test -B /tmp/core_test/build -DCMAKE_C_FLAGS="-Wall -Wextra -Werror"
+          cmake --build /tmp/core_test/build
+
+  build-esp:
+    name: Build ESP-IDF Port
+    runs-on: ubuntu-latest
+    container:
+      image: espressif/idf:release-v5.3
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build ESP-IDF example
+        shell: bash
+        run: |
+          source /opt/esp/idf/export.sh
+          mkdir -p /tmp/esp_test/main /tmp/esp_test/components
+          ln -s "$GITHUB_WORKSPACE" /tmp/esp_test/components/sht3x
+          cp examples/simple_espidf.c /tmp/esp_test/main/main.c
+
+          cat <<'EOF' > /tmp/esp_test/CMakeLists.txt
+          cmake_minimum_required(VERSION 3.16)
+          include($ENV{IDF_PATH}/tools/cmake/project.cmake)
+          project(sht3x_ci_test)
+          EOF
+
+          cat <<'EOF' > /tmp/esp_test/main/CMakeLists.txt
+          idf_component_register(
+              SRCS "main.c"
+              REQUIRES sht3x esp_driver_i2c
+          )
+          EOF
+
+          cd /tmp/esp_test
+          idf.py set-target esp32
+          idf.py build
+
+  build-stm:
+    name: Build STM32 Port
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install ARM GCC toolchain
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y gcc-arm-none-eabi
+
+      - name: Compile-check STM32 port
+        run: |
+          mkdir -p /tmp/stm_mock /tmp/stm_build
+          cat <<'EOF' > /tmp/stm_mock/main.h
+          #ifndef MAIN_H_
+          #define MAIN_H_
+          #include <stdint.h>
+          typedef struct { int dummy; } I2C_HandleTypeDef;
+          typedef enum { HAL_OK = 0x00U, HAL_ERROR = 0x01U } HAL_StatusTypeDef;
+          HAL_StatusTypeDef HAL_I2C_Master_Transmit(I2C_HandleTypeDef *hi2c, uint16_t DevAddress, uint8_t *pData, uint16_t Size, uint32_t Timeout);
+          HAL_StatusTypeDef HAL_I2C_Master_Receive(I2C_HandleTypeDef *hi2c, uint16_t DevAddress, uint8_t *pData, uint16_t Size, uint32_t Timeout);
+          void HAL_Delay(uint32_t Delay);
+          #endif
+          EOF
+
+          arm-none-eabi-gcc -mcpu=cortex-m4 -mthumb -std=c11 -Wall -Wextra -Werror \
+            -Iinclude -Iport/STM/include -I/tmp/stm_mock \
+            -c sht3x.c -o /tmp/stm_build/sht3x.o
+
+          arm-none-eabi-gcc -mcpu=cortex-m4 -mthumb -std=c11 -Wall -Wextra -Werror \
+            -Iinclude -Iport/STM/include -I/tmp/stm_mock \
+            -c port/STM/sht3x_stm.c -o /tmp/stm_build/sht3x_stm.o

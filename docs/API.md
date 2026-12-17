@@ -23,6 +23,7 @@ Include `"sht3x.h"` in application code (pulls in `"sht3x_types.h"`).
   - [Configuration & Context](#configuration--context)
     - [SHT3x_SetMode](#sht3x_setmode)
     - [SHT3x_SetI2cAddress](#sht3x_seti2caddress)
+    - [SHT3x_GetI2cAddress](#sht3x_geti2caddress)
     - [SHT3x_SetRepeatability](#sht3x_setrepeatability)
     - [SHT3x_SetMps](#sht3x_setmps)
     - [SHT3x_EnableArt](#sht3x_enableart)
@@ -158,6 +159,12 @@ Set operating mode (SHT3X_MODE_SINGLE_SHOT or SHT3X_MODE_PERIODIC).
 void SHT3x_SetI2cAddress(SHT3x_Handle s, SHT3x_I2cAddress a);
 ```
 Set 7-bit I2C device address.
+
+#### SHT3x_GetI2cAddress
+```c
+void SHT3x_GetI2cAddress(SHT3x_Handle s, SHT3x_I2cAddress a);
+```
+Get I2C address from handle.
 
 #### SHT3x_SetRepeatability
 ```c

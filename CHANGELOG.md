@@ -2,6 +2,11 @@
 
 Follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [SemVer](https://semver.org/spec/v2.0.0.html).
 
+## [2.1.0] - 2026-12-17
+### Added
+- Helper to get I2C address from handle: `SHT3x_GetI2cAddress`.
+- Portable layer for STM32.
+
 ## [2.0.0] - 2026-12-03
 
 ### Added
