@@ -31,10 +31,6 @@ SHT3x_Handle SHT3x_ESP_Init(const SHT3x_Config *config, SHT3x_ESP_Context *ctx) 
         return NULL;
     }
 
-    if (ctx->address == 0) {
-        ctx->address = config->address;
-    }
-
     SHT3x_Config core_cfg = *config;
     core_cfg.i2c_read  = _sht3x_esp_i2c_read;
     core_cfg.i2c_write = _sht3x_esp_i2c_write;
